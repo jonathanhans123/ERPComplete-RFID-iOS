@@ -1,0 +1,19 @@
+# Xcode
+DerivedData/
+*.xcuserstate
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+build/
+Pods/
+.swiftpm/
+.build/
+
+# Vendor SDK (download from Zebra)
+Vendor/
+
+# Secrets
+*.xcconfig.local

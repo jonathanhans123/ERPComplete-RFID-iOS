@@ -1,0 +1,30 @@
+name: ERPCompleteRFID
+options:
+  bundleIdPrefix: com.erpcomplete
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "15.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  ERPCompleteRFID:
+    type: application
+    platform: iOS
+    sources:
+      - path: ERPCompleteRFID/Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.erpcomplete.rfid
+        INFOPLIST_KEY_CFBundleDisplayName: ERPComplete RFID
+        INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: Required to connect Zebra RFID handheld readers.
+        INFOPLIST_KEY_NSCameraUsageDescription: Used to scan pairing barcodes.
+    info:
+      path: ERPCompleteRFID/Info.plist
+      properties:
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
