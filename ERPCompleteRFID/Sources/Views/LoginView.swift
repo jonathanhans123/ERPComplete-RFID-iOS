@@ -5,46 +5,75 @@ struct LoginView: View {
     @State private var email = ""
     @State private var password = ""
     @State private var apiUrl = APIConfig.baseURL.absoluteString
+    @State private var passwordVisible = false
     @State private var loading = false
     @State private var errorMessage: String?
 
     var body: some View {
-        NavigationStack {
-            Form {
-                Section("Server") {
+        ScrollView {
+            VStack(spacing: 0) {
+                ErpGradientHeader(title: "ERPComplete RFID", subtitle: "Zebra handheld companion")
+                    .padding(.horizontal, 20)
+                    .padding(.top, 32)
+
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("Welcome back")
+                        .font(.title3.bold())
+                    Text("Sign in with your ERP user — same account as the web app.")
+                        .font(.subheadline)
+                        .foregroundStyle(AppColors.slateMuted)
+
                     TextField("API base URL", text: $apiUrl)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                         .keyboardType(.URL)
-                }
-                Section("Account") {
+                        .padding(12)
+                        .background(AppColors.slateSurface)
+                        .clipShape(RoundedRectangle(cornerRadius: 10))
+
                     TextField("Email", text: $email)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                         .keyboardType(.emailAddress)
-                    SecureField("Password", text: $password)
-                }
-                if let errorMessage {
-                    Section {
-                        Text(errorMessage).foregroundStyle(.red).font(.footnote)
-                    }
-                }
-                Section {
-                    Button {
-                        Task { await signIn() }
-                    } label: {
-                        HStack {
-                            Spacer()
-                            if loading { ProgressView() }
-                            Text(loading ? "Signing in…" : "Sign in")
-                            Spacer()
+                        .padding(12)
+                        .background(AppColors.slateSurface)
+                        .clipShape(RoundedRectangle(cornerRadius: 10))
+
+                    HStack {
+                        Group {
+                            if passwordVisible {
+                                TextField("Password", text: $password)
+                            } else {
+                                SecureField("Password", text: $password)
+                            }
+                        }
+                        .textInputAutocapitalization(.never)
+                        Button { passwordVisible.toggle() } label: {
+                            Image(systemName: passwordVisible ? "eye.slash" : "eye")
+                                .foregroundStyle(AppColors.slateMuted)
                         }
                     }
-                    .disabled(loading || email.isEmpty || password.isEmpty)
+                    .padding(12)
+                    .background(AppColors.slateSurface)
+                    .clipShape(RoundedRectangle(cornerRadius: 10))
+
+                    if let errorMessage {
+                        Text(errorMessage).font(.footnote).foregroundStyle(AppColors.errorRed)
+                    }
+
+                    ErpPrimaryButton(title: "Sign in", loading: loading) {
+                        Task { await signIn() }
+                    }
+                    .disabled(email.isEmpty || password.isEmpty)
+
+                    Text("API: \(APIConfig.baseURL.absoluteString)")
+                        .font(.caption2)
+                        .foregroundStyle(AppColors.slateMuted)
                 }
+                .padding(24)
             }
-            .navigationTitle("ERPComplete RFID")
         }
+        .background(AppColors.slateBackground)
     }
 
     private func signIn() async {

@@ -74,10 +74,10 @@ final class ErpApiClient {
         return try await request("auth/login", method: "POST", body: payload)
     }
 
-    func workspaces(token: String) async throws -> [WorkspaceSummary] {
-        struct Wrap: Decodable { let data: [WorkspaceSummary]?; let workspaces: [WorkspaceSummary]? }
+    func workspaces(token: String) async throws -> WorkspacesPayload {
+        struct Wrap: Decodable { let data: WorkspacesPayload? }
         let w: Wrap = try await request("auth/workspaces", token: token)
-        return w.data ?? w.workspaces ?? []
+        return w.data ?? WorkspacesPayload(workspaces: nil, businessUnits: nil)
     }
 
     func resolveTag(epc: String, token: String) async throws -> TagResolveData {

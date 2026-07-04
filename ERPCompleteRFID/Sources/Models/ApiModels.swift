@@ -31,10 +31,38 @@ struct UserSummary: Decodable, Identifiable {
     let email: String
 }
 
-struct WorkspaceSummary: Decodable, Identifiable {
+struct WorkspaceOption: Decodable, Identifiable {
+    var id: String { "\(businessUnitId)-\(warehouseId)" }
+    let businessUnitId: Int
+    let businessUnitName: String
+    let warehouseId: Int
+    let warehouseName: String
+    let teamId: Int
+    let teamName: String?
+
+    enum CodingKeys: String, CodingKey {
+        case businessUnitId = "business_unit_id"
+        case businessUnitName = "business_unit_name"
+        case warehouseId = "warehouse_id"
+        case warehouseName = "warehouse_name"
+        case teamId = "team_id"
+        case teamName = "team_name"
+    }
+}
+
+struct WorkspacesPayload: Decodable {
+    let workspaces: [WorkspaceOption]?
+    let businessUnits: [BusinessUnitSummary]?
+
+    enum CodingKeys: String, CodingKey {
+        case workspaces
+        case businessUnits = "business_units"
+    }
+}
+
+struct BusinessUnitSummary: Decodable, Identifiable {
     let id: Int
     let name: String
-    let slug: String?
 }
 
 struct TagResolveRequest: Encodable {
